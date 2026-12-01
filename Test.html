@@ -1,758 +1,359 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shimna & Basil - Wedding Invitation | 14 Jan 2027</title>
-    
-    <!-- WhatsApp & Social Media Share Preview (Open Graph) -->
-    <meta property="og:title" content="Shimna & Basil - Wedding Invitation">
-    <meta property="og:description" content="We warmly invite you to join us on our special day - Thursday, 14 January 2027 at AMJ Auditorium.">
-    <meta property="og:type" content="website">
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        :root {
-            --bg-cream: #FAF8F5;
-            --bg-white: #FFFFFF;
-            --primary-navy: #2C3E50;
-            --accent-gold: #B89758;
-            --text-dark: #333333;
-            --text-muted: #666666;
-            --border-light: #E6DFD3;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--bg-cream);
-            color: var(--text-dark);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3, .serif {
-            font-family: 'Cormorant Garamond', serif;
-        }
-
-        .script-font {
-            font-family: 'Great Vibes', cursive;
-            color: var(--primary-navy);
-        }
-
-        /* Floating Music Control */
-        .music-btn {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: var(--primary-navy);
-            color: #fff;
-            border: 2px solid var(--accent-gold);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 1000;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            transition: transform 0.3s ease;
-        }
-
-        .music-btn:hover {
-            transform: scale(1.1);
-        }
-
-        .music-playing {
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(184, 151, 88, 0.7); }
-            70% { box-shadow: 0 0 0 12px rgba(184, 151, 88, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(184, 151, 88, 0); }
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 40px 20px;
-            background: radial-gradient(circle at center, #FFFFFF 0%, #F4EFE6 100%);
-            position: relative;
-            border-bottom: 1px solid var(--border-light);
-        }
-
-        .floral-frame {
-            max-width: 650px;
-            width: 100%;
-            padding: 50px 30px;
-            border: 1px solid var(--accent-gold);
-            border-radius: 200px 200px 15px 15px;
-            background: rgba(255, 255, 255, 0.85);
-            box-shadow: 0 15px 40px rgba(44, 62, 80, 0.08);
-            position: relative;
-        }
-
-        .bismillah {
-            font-size: 1.4rem;
-            color: var(--primary-navy);
-            margin-bottom: 15px;
-            font-weight: 600;
-        }
-
-        .save-date-tag {
-            font-size: 0.85rem;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            color: var(--accent-gold);
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
-
-        .couple-names {
-            font-size: 4rem;
-            line-height: 1.1;
-            margin: 15px 0;
-            color: var(--primary-navy);
-        }
-
-        .ampersand {
-            font-size: 2.2rem;
-            color: var(--accent-gold);
-            display: block;
-            margin: 5px 0;
-        }
-
-        .wedding-date-hero {
-            font-size: 1.2rem;
-            letter-spacing: 3px;
-            font-weight: 500;
-            color: var(--text-dark);
-            margin-top: 20px;
-            padding-top: 15px;
-            border-top: 1px solid var(--border-light);
-            display: inline-block;
-        }
-
-        /* Countdown */
-        .countdown-container {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 30px;
-        }
-
-        .time-box {
-            background: var(--bg-cream);
-            border: 1px solid var(--border-light);
-            padding: 12px 15px;
-            border-radius: 10px;
-            min-width: 72px;
-        }
-
-        .time-box span {
-            display: block;
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary-navy);
-            line-height: 1;
-        }
-
-        .time-box small {
-            font-size: 0.65rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-muted);
-        }
-
-        .btn-calendar {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 28px;
-            padding: 12px 26px;
-            background: var(--primary-navy);
-            color: #fff;
-            text-decoration: none;
-            border-radius: 30px;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-            transition: all 0.3s ease;
-            border: 1px solid var(--primary-navy);
-        }
-
-        .btn-calendar:hover {
-            background: transparent;
-            color: var(--primary-navy);
-        }
-
-        /* General Section Styling */
-        section {
-            padding: 70px 20px;
-            max-width: 900px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            color: var(--primary-navy);
-            margin-bottom: 10px;
-        }
-
-        .section-subtitle {
-            font-size: 0.9rem;
-            color: var(--accent-gold);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 40px;
-            display: block;
-        }
-
-        /* Invitation & Family Details */
-        .invite-card {
-            background: var(--bg-white);
-            padding: 45px 30px;
-            border-radius: 16px;
-            border: 1px solid var(--border-light);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-        }
-
-        .parents-block {
-            margin-bottom: 25px;
-        }
-
-        .parents-name {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary-navy);
-        }
-
-        .address-text {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-top: 4px;
-        }
-
-        .invite-text {
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-size: 1.3rem;
-            color: var(--text-dark);
-            margin: 25px auto;
-            max-width: 550px;
-        }
-
-        .couple-detail-grid {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            align-items: center;
-            gap: 20px;
-            margin: 30px 0;
-        }
-
-        .person-box h3 {
-            font-size: 2.2rem;
-            color: var(--primary-navy);
-        }
-
-        .person-box p {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-top: 5px;
-        }
-
-        .sharing-happiness {
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px dashed var(--border-light);
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        .sharing-happiness strong {
-            color: var(--primary-navy);
-            display: block;
-            margin-top: 5px;
-            font-size: 1rem;
-        }
-
-        /* Event & Location Cards */
-        .event-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 25px;
-            margin-top: 20px;
-        }
-
-        .event-box {
-            background: var(--bg-white);
-            padding: 35px 25px;
-            border-radius: 16px;
-            border: 1px solid var(--border-light);
-            transition: transform 0.3s ease;
-        }
-
-        .event-box:hover {
-            transform: translateY(-5px);
-        }
-
-        .event-icon {
-            width: 55px;
-            height: 55px;
-            background: var(--bg-cream);
-            color: var(--accent-gold);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            margin: 0 auto 15px;
-            border: 1px solid var(--border-light);
-        }
-
-        .event-box h3 {
-            font-size: 1.6rem;
-            color: var(--primary-navy);
-            margin-bottom: 8px;
-        }
-
-        .event-box p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        .map-container {
-            margin-top: 35px;
-            background: var(--bg-white);
-            padding: 15px;
-            border-radius: 16px;
-            border: 1px solid var(--border-light);
-        }
-
-        .map-frame {
-            width: 100%;
-            height: 300px;
-            border: 0;
-            border-radius: 12px;
-        }
-
-        .btn-map {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 15px;
-            padding: 10px 22px;
-            background: var(--accent-gold);
-            color: #fff;
-            text-decoration: none;
-            border-radius: 25px;
-            font-size: 0.85rem;
-            font-weight: 500;
-        }
-
-        /* Our Story & Gallery */
-        .story-text {
-            max-width: 680px;
-            margin: 0 auto;
-            font-size: 1rem;
-            color: var(--text-muted);
-            line-height: 1.8;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 15px;
-            margin-top: 30px;
-        }
-
-        .gallery-item {
-            aspect-ratio: 4/5;
-            background: #EAE4D7;
-            border-radius: 12px;
-            overflow: hidden;
-            position: relative;
-            border: 1px solid var(--border-light);
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.05);
-        }
-
-        /* Digital Guestbook (Wishes Wall) */
-        .wishes-wrapper {
-            background: var(--bg-white);
-            padding: 35px 25px;
-            border-radius: 16px;
-            border: 1px solid var(--border-light);
-            text-align: left;
-        }
-
-        .wish-form {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin-bottom: 30px;
-        }
-
-        .wish-form input, .wish-form textarea {
-            width: 100%;
-            padding: 12px 15px;
-            border: 1px solid var(--border-light);
-            border-radius: 8px;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.9rem;
-            background: var(--bg-cream);
-        }
-
-        .wish-form button {
-            align-self: flex-start;
-            padding: 12px 28px;
-            background: var(--primary-navy);
-            color: #fff;
-            border: none;
-            border-radius: 25px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            transition: background 0.3s;
-        }
-
-        .wish-form button:hover {
-            background: var(--accent-gold);
-        }
-
-        .wishes-list {
-            display: grid;
-            gap: 15px;
-            max-height: 350px;
-            overflow-y: auto;
-            padding-right: 5px;
-        }
-
-        .wish-card {
-            background: var(--bg-cream);
-            padding: 15px 20px;
-            border-radius: 10px;
-            border-left: 3px solid var(--accent-gold);
-        }
-
-        .wish-card h4 {
-            font-size: 1rem;
-            color: var(--primary-navy);
-            margin-bottom: 4px;
-        }
-
-        .wish-card p {
-            font-size: 0.85rem;
-            color: var(--text-dark);
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 40px 20px;
-            background: var(--primary-navy);
-            color: #fff;
-            margin-top: 40px;
-        }
-
-        footer .script-font {
-            color: var(--accent-gold);
-            font-size: 2.5rem;
-        }
-
-        footer p {
-            font-size: 0.8rem;
-            opacity: 0.8;
-            margin-top: 10px;
-        }
-
-        /* Responsive */
-        @media (max-width: 650px) {
-            .couple-names { font-size: 3rem; }
-            .floral-frame { padding: 40px 20px; border-radius: 140px 140px 12px 12px; }
-            .couple-detail-grid { grid-template-columns: 1fr; gap: 10px; }
-            .time-box { min-width: 62px; padding: 10px 8px; }
-            .time-box span { font-size: 1.4rem; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shimna &amp; Basil — Wedding Invitation</title>
+<meta name="description" content="Nikah of Shimna A &amp; Basil Mohamed — Thursday, 14 January 2027, AMJ Auditorium, Kanjirathummodu">
+<meta property="og:title" content="Shimna &amp; Basil — Wedding Invitation">
+<meta property="og:description" content="Nikah on Thursday, 14 January 2027 at AMJ Auditorium, Kanjirathummodu. In sha Allah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Amiri:wght@400;700&family=Montserrat:wght@400;500;600&family=Noto+Serif+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fcf9f4; --card:#ffffff; --ink:#2f5478; --muted:#5d7690; --gold:#a8812c; --gold2:#c9a24a; --line:rgba(47,84,120,.22); --soft:#f3ede2;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0e1a29;--card:#142335;--ink:#e9eff6;--muted:#a3b4c6;--gold:#d9b45a;--gold2:#e6c978;--line:rgba(217,180,90,.28);--soft:#192b40;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0e1a29;--card:#142335;--ink:#e9eff6;--muted:#a3b4c6;--gold:#d9b45a;--gold2:#e6c978;--line:rgba(217,180,90,.28);--soft:#192b40;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font-family:'Montserrat',system-ui,sans-serif;line-height:1.75;overflow-x:hidden}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.script{font-family:'Great Vibes','Brush Script MT',cursive;font-weight:400}
+.ar{font-family:'Amiri','Traditional Arabic',serif;direction:rtl}
+/* geometric pattern */
+.pattern{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 4l7 19 19 7-19 7-7 19-7-19-19-7 19-7z' fill='none' stroke='%23b8923a' stroke-opacity='.16' stroke-width='1'/%3E%3Crect x='20' y='20' width='20' height='20' transform='rotate(45 30 30)' fill='none' stroke='%232f5478' stroke-opacity='.08'/%3E%3C/svg%3E")}
+html[lang="ml"] body,html[lang="ml"] .serif,html[lang="ml"] .script,html[lang="ml"] h2,html[lang="ml"] h3,html[lang="ml"] .tl b,html[lang="ml"] .btn{font-family:'Noto Serif Malayalam','Manjari',serif;letter-spacing:0}
+html[lang="ml"] .cover-card .names{font-size:2.5rem;line-height:1.3}
+html[lang="ml"] .hero h1{font-size:clamp(2.4rem,9vw,4.6rem);line-height:1.25}
+html[lang="ml"] .std{font-size:1.6rem}
+html[lang="ml"] .invite .bride,html[lang="ml"] .invite .groom{font-size:2.1rem;line-height:1.4}
+html[lang="ml"] .invite .msg{font-size:1.05rem}
+html[lang="ml"] .hero .date{font-size:1.2rem!important}
+/* cover */
+#cover{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg);transition:transform 1s cubic-bezier(.7,0,.2,1),opacity .8s}
+#cover.open{transform:translateY(-100%);opacity:0;pointer-events:none}
+.cover-card{position:relative;width:min(440px,100%);text-align:center;padding:48px 26px 40px;background:var(--card);border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:-10px;border-radius:220px 220px 14px 14px;box-shadow:0 30px 70px rgba(30,50,80,.18)}
+.cover-card .ar{font-size:1.7rem;color:var(--gold);margin-top:12px}
+.cover-card .names{font-size:3.3rem;line-height:1.05;margin:10px 0 4px;color:var(--ink)}
+.cover-card p{color:var(--muted);font-size:.85rem}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:40px;border:1px solid var(--gold);background:var(--gold);color:#fff;font:600 .82rem 'Montserrat',sans-serif;letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--gold)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+:root[data-theme="dark"] .btn,:root:not([data-theme="light"]) .btn{color:#0e1a29}
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .logo{font-size:1.6rem;color:var(--gold);text-decoration:none}
+nav .links{display:flex;gap:20px}
+nav .links a{color:var(--muted);font-size:.8rem;text-decoration:none}
+nav .links a:hover{color:var(--gold)}
+#themeBtn,#langBtn,#musicBtn{background:none;border:1px solid var(--line);color:var(--gold);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem}
+#langBtn{width:auto;padding:0 12px;font:600 .74rem Montserrat,sans-serif}
+#musicBtn.on{background:var(--gold);color:var(--bg)}
+/* hero */
+.hero{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 20px;position:relative}
+.hero .ar{font-size:2rem;color:var(--gold)}
+.hero .std{font-size:2.3rem;color:var(--gold);margin-top:18px}
+.hero h1{font-weight:500;font-size:clamp(3.4rem,13vw,7rem);line-height:1;color:var(--ink);margin:6px 0}
+.hero h1 .script{color:var(--gold);font-size:.7em;padding:0 .12em}
+.hero .date{font-size:1.1rem;color:var(--ink);margin-top:14px;letter-spacing:.08em}
+.hero .hijri{color:var(--muted);font-size:.82rem;margin-top:2px}
+.orn{display:flex;align-items:center;gap:14px;justify-content:center;color:var(--gold);margin:22px 0}
+.orn::before,.orn::after{content:"";height:1px;width:70px;background:var(--line)}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+/* sections */
+section{padding:84px 20px;max-width:980px;margin:0 auto;text-align:center}
+h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2.1rem,6vw,3rem);line-height:1.15;margin-bottom:14px}
+.sub{color:var(--muted);max-width:600px;margin:0 auto 30px;font-size:.92rem}
+.invite{background:var(--card);border:1px solid var(--line);border-radius:240px 240px 18px 18px;padding:60px 28px 44px;max-width:640px;margin:0 auto;position:relative}
+.invite::after{content:"";position:absolute;inset:9px;border:1px solid var(--line);border-radius:232px 232px 11px 11px;pointer-events:none}
+.invite .host{font-size:1.5rem;font-weight:600}
+.invite .addr{color:var(--muted);font-size:.85rem;margin-top:2px}
+.invite .msg{font-style:italic;font-size:1.25rem;color:var(--muted);margin:22px auto;max-width:420px}
+.invite .bride,.invite .groom{font-size:3rem;line-height:1.1;color:var(--ink)}
+.invite .with{font-size:1.2rem;color:var(--gold);margin:2px 0}
+.invite .so{margin-top:22px;font-size:1.2rem}
+.invite .so span{display:block;font-size:.84rem;color:var(--muted);font-family:'Montserrat',sans-serif}
+.share{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.share .script{font-size:1.7rem;color:var(--gold)}
+/* countdown */
+.sect-band{background:var(--soft)}
+.band{max-width:none;padding:0}
+.band>section{padding:84px 20px}
+.cd{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:26px 0 10px}
+.cd div{min-width:84px;padding:16px 10px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.cd strong{display:block;font:500 2.4rem/1 'Cormorant Garamond',serif;color:var(--gold)}
+.cd span{font-size:.7rem;color:var(--muted)}
+.cd-done{display:none;font-size:1.6rem;color:var(--gold)}
+/* details */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:34px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 22px}
+.tile .ic{font-size:1.8rem;color:var(--gold)}
+.tile h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.6rem;margin:6px 0 4px}
+.tile p{font-size:.86rem;color:var(--muted)}
+.tile b{color:var(--ink);font-weight:600}
+/* schedule */
+.tl{max-width:520px;margin:34px auto 0;text-align:left;border-left:1px solid var(--gold);padding-left:26px}
+.tl div{position:relative;margin-bottom:26px}
+.tl div::before{content:"";position:absolute;left:-32px;top:8px;width:11px;height:11px;background:var(--gold);transform:rotate(45deg)}
+.tl time{font-size:.8rem;color:var(--gold);font-weight:600}
+.tl b{display:block;font:600 1.4rem 'Cormorant Garamond',serif}
+.tl p{font-size:.85rem;color:var(--muted)}
+/* venue */
+.venue{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;max-width:760px;margin:0 auto}
+.venue .top{padding:36px 22px;background:linear-gradient(135deg,var(--soft),var(--card))}
+.venue h3{font:600 2rem 'Cormorant Garamond',serif}
+.venue iframe{width:100%;height:320px;border:0;display:block}
+.verse{max-width:640px;margin:0 auto;padding:60px 24px;text-align:center}
+.verse p{font:italic 500 1.5rem/1.5 'Cormorant Garamond',serif}
+.verse small{color:var(--gold);font-size:.8rem}
+.venue .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:22px}
+/* wishes */
+.wish-card{max-width:620px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 22px}
+form{display:grid;gap:12px;margin-top:18px;text-align:left}
+input,textarea{width:100%;padding:13px 15px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;font:.9rem 'Montserrat',sans-serif}
+#feed{margin-top:22px;display:grid;gap:10px;text-align:left;max-height:320px;overflow-y:auto}
+.wish{background:var(--soft);border-left:3px solid var(--gold);border-radius:8px;padding:12px 16px}
+.wish strong{display:block;font-size:.88rem}
+.wish p{font-size:.85rem;color:var(--muted)}
+/* closing */
+.closing{padding:80px 20px 40px;text-align:center}
+.closing .ar{color:var(--gold);font-size:1.7rem}
+.closing h2{font-size:clamp(2.4rem,8vw,3.6rem)}
+.closing .script{color:var(--gold)}
+footer{text-align:center;padding:22px 20px 34px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--line)}
+@media(max-width:620px){nav .links{display:none}.invite{border-radius:160px 160px 16px 16px;padding:54px 20px 36px}.invite::after{border-radius:152px 152px 10px 10px}.invite .bride,.invite .groom{font-size:2.5rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-<body>
+<body class="pattern">
 
-    <!-- Ambient Background Music (Replace src with your soft instrumental mp3 link) -->
-    <audio id="bgMusic" loop>
-        <source src="https://cdn.pixabay.com/download/audio/2022/02/07/audio_1822015850.mp3?filename=romantic-piano-110265.mp3" type="audio/mpeg">
-    </audio>
-    <button class="music-btn" id="musicToggle" title="Play/Pause Music">
-        <i class="fas fa-music"></i>
-    </button>
+<div id="cover" role="dialog" aria-label="Invitation cover">
+  <div class="cover-card">
+    <div class="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+    <p style="margin-top:14px" data-ml='സർവ്വശക്തനായ അല്ലാഹുവിന്റെ അനുഗ്രഹത്താൽ'>With the blessings of Almighty Allah</p>
+    <div class="names script" data-ml='ഷിംന<br>&amp; ബാസിൽ'>Shimna<br>&amp; Basil</div>
+    <p class="serif" style="font-size:1.2rem;color:var(--ink)" data-ml='വ്യാഴാഴ്ച, 2027 ജനുവരി 14'>Thursday, 14 January 2027</p>
+    <p style="margin:6px 0 24px" data-ml='നിക്കാഹ് · കഞ്ഞിരത്തുമ്മൂട്'>Nikah · Kanjirathummodu</p>
+    <button class="btn" id="openBtn" type="button" data-ml='ക്ഷണപത്രം തുറക്കുക'>Open invitation</button>
+  </div>
+</div>
 
-    <!-- 1. HERO & SAVE THE DATE -->
-    <header class="hero">
-        <div class="floral-frame">
-            <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
-            <div class="save-date-tag">Save The Date</div>
-            
-            <h1 class="couple-names script-font">
-                Shimna
-                <span class="ampersand">&amp;</span>
-                Basil
-            </h1>
+<nav>
+  <a class="logo script" href="#home" aria-label="Home">S &amp; B</a>
+  <div class="links"><a href="#invite" data-ml='ക്ഷണം'>Invitation</a><a href="#day" data-ml='ദിവസം'>The day</a><a href="#venue" data-ml='വേദി'>Venue</a><a href="#wishes" data-ml='ആശംസകൾ'>Wishes</a></div>
+  <div style="display:flex;gap:8px"><button id="langBtn" type="button" aria-label="Change language">മലയാളം</button><button id="musicBtn" type="button" aria-label="Play or pause music">♫</button><button id="themeBtn" type="button" aria-label="Switch light or dark theme">◐</button></div>
+</nav>
 
-            <div class="wedding-date-hero">
-                THURSDAY • 14 JANUARY 2027
-            </div>
+<header class="hero" id="home">
+  <div class="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+  <p class="script std" data-ml='തീയതി കുറിച്ചുവെക്കൂ'>Save the Date</p>
+  <h1 class="serif" data-ml='ഷിംന <span class="script">&amp;</span> ബാസിൽ'>Shimna <span class="script">&amp;</span> Basil</h1>
+  <p class="date serif" style="font-size:1.5rem" data-ml='വ്യാഴാഴ്ച, 2027 ജനുവരി 14'>Thursday, 14 January 2027</p>
+  <p class="hijri" data-ml='ഹിജ്റ 1448 ശഅ്ബാൻ 06'>06 Sha’ban 1448 AH</p>
+  <div class="orn">✦</div>
+  <p style="color:var(--muted)" data-ml='നിക്കാഹ് · രാവിലെ 11:30 മുതൽ 12:00 വരെ<br>എഎംജെ ഓഡിറ്റോറിയം, കഞ്ഞിരത്തുമ്മൂട്'>Nikah · 11:30 am to 12:00 pm<br>AMJ Auditorium, Kanjirathummodu</p>
+  <div class="acts">
+    <a class="btn" href="#day" data-ml='വിശദാംശങ്ങൾ'>View details</a>
+    <a class="btn ghost" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Shimna+%26+Basil+-+Nikah&amp;dates=20270114T060000Z/20270114T063000Z&amp;details=Marriage+of+Shimna+A+with+Basil+Mohamed.+In+sha+Allah.&amp;location=AMJ+Auditorium,+Kanjirathummodu" data-ml='കലണ്ടറിൽ ചേർക്കുക'>Add to calendar</a>
+  </div>
+</header>
 
-            <!-- Live Countdown Timer -->
-            <div class="countdown-container" id="countdown">
-                <div class="time-box"><span id="days">00</span><small>Days</small></div>
-                <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
-                <div class="time-box"><span id="minutes">00</span><small>Mins</small></div>
-                <div class="time-box"><span id="seconds">00</span><small>Secs</small></div>
-            </div>
+<section id="invite">
+  <h2 data-ml='സന്തോഷത്തോടെ ക്ഷണിക്കുന്നു'>With joy, we invite you</h2>
+  <p class="sub" data-ml='ഞങ്ങളുടെ പ്രിയ മകളുടെ വിവാഹത്തിന് സാക്ഷ്യം വഹിക്കാനും അനുഗ്രഹിക്കാനും, ഇൻ ഷാ അല്ലാഹ്.'>To witness and bless the marriage of our beloved daughter, In sha Allah.</p>
+  <div class="invite">
+    <div class="host serif" data-ml='ശ്രീ അൻസാരി &amp; ശ്രീമതി ആബിദ ബീവി'>Mr Ansari &amp; Mrs Abida Beevi</div>
+    <div class="addr" data-ml='സജന നിവാസ്, ബ്ലോക്ക് നം: 176,<br>ശിവൻമുക്ക്, മടത്തറ പി.ഒ<br><a href="tel:+919947703390" style="color:var(--gold);text-decoration:none">ഫോൺ: 9947703390</a>'>Sajana Nivas, Block No: 176,<br>Sivanmukku, Madathara PO<br><a href="tel:+919947703390" style="color:var(--gold);text-decoration:none">Ph: 9947703390</a></div>
+    <p class="msg serif" data-ml='ഞങ്ങളുടെ മകളുടെ വിവാഹമംഗള മുഹൂർത്തത്തിൽ കുടുംബസമേതം പങ്കെടുത്ത് അനുഗ്രഹിക്കണമെന്ന് സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു'>Cordially invite your esteemed presence with family on the auspicious occasion of the marriage of our daughter</p>
+    <div class="bride script" data-ml='ഷിംന എ'>Shimna A</div>
+    <div class="with script" data-ml='ഒപ്പം'>with</div>
+    <div class="groom script" data-ml='ബാസിൽ മുഹമ്മദ്'>Basil Mohamed</div>
+    <div class="so serif" data-ml='ശ്രീ മുഹമ്മദ് ബയാർ &amp; ശ്രീമതി ബിസ്മിത ബയാർ ദമ്പതികളുടെ മകൻ<span>ബാസിൽ നിവാസ്, പരുത്തിവിള, കിഴക്കുംഭാഗം</span>'>S/o Mr Mohamed Bayar &amp; Mrs Bismitha Bayar
+      <span>Basil Nivas, Paruthuvila, Kizhakkumbagam</span></div>
+    <div class="share"><div class="script" data-ml='സന്തോഷം പങ്കിടുന്നവർ'>Sharing happiness</div>
+      <div class="serif" style="font-size:1.2rem" data-ml='സജാദ് &nbsp;|&nbsp; ഷിഫാന &amp; സജന &nbsp;|&nbsp; അബ്ദുള്ള'>Sajad &nbsp;|&nbsp; Shifana &amp; Sajana &nbsp;|&nbsp; Abdulla</div></div>
+  </div>
+</section>
 
-            <!-- Add to Google Calendar Button -->
-            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Shimna+%26+Basil+Wedding+Nikah&dates=20270114T060000Z/20270114T070000Z&details=We+cordially+invite+you+to+the+marriage+ceremony+of+Shimna+A+and+Basil+Mohamed.&location=AMJ+Auditorium,+Kanjiramthottam" target="_blank" class="btn-calendar">
-                <i class="far fa-calendar-plus"></i> Add to Google Calendar
-            </a>
-        </div>
-    </header>
+<div class="verse"><div class="ar" style="font-size:1.6rem;color:var(--gold)">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا</div><p style="margin-top:12px" data-ml='നിങ്ങൾക്ക് സമാധാനം കണ്ടെത്താനായി നിങ്ങളിൽ നിന്നുതന്നെ ഇണകളെ സൃഷ്ടിച്ചതും, നിങ്ങൾക്കിടയിൽ സ്നേഹവും കാരുണ്യവും ഉണ്ടാക്കിയതും അവന്റെ ദൃഷ്ടാന്തങ്ങളിൽ പെട്ടതാകുന്നു.'>Among His signs is that He created for you partners from yourselves, that you may find peace in them, and placed love and mercy between you.</p><small data-ml='ഖുർആൻ 30:21'>Quran 30:21</small></div>
 
-    <!-- 2. INVITATION & FAMILY DETAILS -->
-    <section id="invitation">
-        <h2 class="section-title">Wedding Invitation</h2>
-        <span class="section-subtitle">With the blessings of Almighty Allah</span>
+<div class="band sect-band">
+<section id="day">
+  <h2 data-ml='നിക്കാഹിലേക്കുള്ള കൗണ്ട്ഡൗൺ'>Counting down to the Nikah</h2>
+  <p class="sub" data-ml='2027 ജനുവരി 14, വ്യാഴാഴ്ച, രാവിലെ 11:30'>Thursday, 14 January 2027 at 11:30 am (IST)</p>
+  <div class="cd" id="cd">
+    <div><strong id="d">00</strong><span data-ml='ദിവസം'>Days</span></div>
+    <div><strong id="h">00</strong><span data-ml='മണിക്കൂർ'>Hours</span></div>
+    <div><strong id="m">00</strong><span data-ml='മിനിറ്റ്'>Minutes</span></div>
+    <div><strong id="s">00</strong><span data-ml='സെക്കൻഡ്'>Seconds</span></div>
+  </div>
+  <p class="cd-done script" id="cdDone" data-ml='അൽഹംദുലില്ലാഹ് — ഇന്നാണ് ആ ദിവസം!'>Alhamdulillah — today is the day!</p>
+  <div class="grid">
+    <div class="tile"><div class="ic">❖</div><h3 data-ml='തീയതി'>Date</h3><p data-ml='<b>2027 ജനുവരി 14, വ്യാഴം</b><br>ഹിജ്റ 1448 ശഅ്ബാൻ 06'><b>Thursday, 14 Jan 2027</b><br>06 Sha’ban 1448 AH</p></div>
+    <div class="tile"><div class="ic">☾</div><h3 data-ml='നിക്കാഹ്'>Nikah</h3><p data-ml='<b>രാവിലെ 11:30 മുതൽ 12:00 വരെ</b><br>ദയവായി 11:00-ന് മുമ്പ് എത്തിച്ചേരുക'><b>11:30 am to 12:00 pm</b><br>Please be seated by 11:00 am</p></div>
+    <div class="tile"><div class="ic">✦</div><h3 data-ml='വേദി'>Venue</h3><p data-ml='<b>എഎംജെ ഓഡിറ്റോറിയം</b><br>കഞ്ഞിരത്തുമ്മൂട്'><b>AMJ Auditorium</b><br>Kanjirathummodu</p></div>
+  </div>
+</section>
+</div>
 
-        <div class="invite-card">
-            <div class="parents-block">
-                <div class="parents-name">Mr. Ansari &amp; Mrs. Abida Beevi</div>
-                <div class="address-text">Sujana Nivas, Block No. 176, Sreenadakku, Madathara P.O</div>
-            </div>
+<section>
+  <h2 data-ml='ദിവസത്തിന്റെ ക്രമം'>The day, in order</h2>
+  <div class="tl">
+    <div data-ml='<time>രാവിലെ 11:00</time><b>അതിഥികളുടെ വരവ്</b><p>എഎംജെ ഓഡിറ്റോറിയത്തിൽ സ്വീകരണവും ഇരിപ്പിടവും.</p>'><time>11:00 am</time><b>Guests arrive</b><p>Welcome and seating at AMJ Auditorium.</p></div>
+    <div data-ml='<time>രാവിലെ 11:30 മുതൽ 12:00 വരെ</time><b>നിക്കാഹ് ചടങ്ങ്</b><p>ഷിംന എയും ബാസിൽ മുഹമ്മദും തമ്മിലുള്ള വിവാഹം, ഇൻ ഷാ അല്ലാഹ്.</p>'><time>11:30 am to 12:00 pm</time><b>Nikah ceremony</b><p>The marriage of Shimna A with Basil Mohamed, In sha Allah.</p></div>
+    <div data-ml='<time>നിക്കാഹിന് ശേഷം</time><b>ആശംസകളും അനുഗ്രഹങ്ങളും</b><p>കുടുംബങ്ങളെ കാണാനും ദമ്പതികൾക്കായി ദുആ ചെയ്യാനും.</p>'><time>After the Nikah</time><b>Greetings and blessings</b><p>Meet the families and make dua for the couple.</p></div>
+  </div>
+</section>
 
-            <p class="invite-text">
-                "Cordially invite your esteemed presence with family on the auspicious occasion of the marriage of our beloved daughter"
-            </p>
+<section id="venue" style="padding-top:20px">
+  <h2 data-ml='വേദി കണ്ടെത്താം'>Find the venue</h2>
+  <div class="venue">
+    <div class="top pattern"><div class="ic" style="font-size:2rem;color:var(--gold)">⌖</div>
+      <h3 data-ml='എഎംജെ ഓഡിറ്റോറിയം'>AMJ Auditorium</h3><p style="color:var(--muted)" data-ml='കഞ്ഞിരത്തുമ്മൂട്, കേരളം'>Kanjirathummodu, Kerala</p></div>
+    <iframe title="AMJ Auditorium map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=AMJ+Auditorium+Kanjirathummodu&output=embed"></iframe>
+    <div class="btns">
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=AMJ+Auditorium+Kanjirathummodu" data-ml='ഗൂഗിൾ മാപ്സിൽ തുറക്കുക'>Open in Google Maps</a>
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=AMJ+Auditorium+Kanjirathummodu" data-ml='വഴി കാണുക'>Get directions</a>
+      <a class="btn ghost" href="tel:+919947703390" data-ml='കുടുംബത്തെ വിളിക്കുക'>Call family</a>
+    </div>
+  </div>
+</section>
 
-            <div class="couple-detail-grid">
-                <div class="person-box">
-                    <h3 class="script-font">Shimna A</h3>
-                    <p>D/o Mr. Ansari &amp; Mrs. Abida Beevi</p>
-                </div>
+<section id="wishes" style="padding-top:20px">
+  <h2 data-ml='പ്രാർത്ഥനകളും ആശംസകളും'>Prayers &amp; wishes</h2>
+  <p class="sub" data-ml='ദമ്പതികൾക്കായി ഒരു ദുആയോ സന്ദേശമോ കുറിക്കൂ.'>Leave a dua or message for the couple.</p>
+  <div class="wish-card">
+    <form id="wf">
+      <input id="wn" required placeholder="Your name" data-ph-ml='നിങ്ങളുടെ പേര്' autocomplete="name" maxlength="60">
+      <textarea id="wm" rows="3" required placeholder="Write your wishes…" data-ph-ml='ആശംസകൾ എഴുതുക…' maxlength="400"></textarea>
+      <button class="btn" type="submit" style="justify-content:center" data-ml='ആശംസ പോസ്റ്റ് ചെയ്യുക'>Post wish</button>
+    </form>
+    <div id="feed"><div class="wish"><strong>Family &amp; well-wishers</strong><p>BarakAllahu lakuma wa baraka alaikuma wa jama’a bainakuma fi khair.</p></div></div>
+  </div>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px">
+    <a class="btn ghost" id="waShare" target="_blank" rel="noopener" href="#" data-ml='വാട്സ്ആപ്പിൽ പങ്കിടുക'>Share on WhatsApp</a>
+    <button class="btn ghost" id="icsBtn" type="button" data-ml='ഫോൺ കലണ്ടറിൽ സേവ് ചെയ്യുക'>Save to phone calendar</button>
+    <button class="btn ghost" id="copyBtn" type="button" data-ml='ക്ഷണ ലിങ്ക് പകർത്തുക'>Copy invitation link</button>
+  </div>
+</section>
 
-                <div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.5rem; color: var(--accent-gold);">
-                    with
-                </div>
+<div class="closing">
+  <div class="ar">جَزَاكُمُ ٱللَّٰهُ خَيْرًا</div>
+  <p class="script" style="font-size:2rem;margin-top:8px" data-ml='സ്നേഹപൂർവ്വം,'>With warm regards,</p>
+  <h2 class="serif" data-ml='ഷിംന &amp; ബാസിൽ'>Shimna &amp; Basil</h2>
+  <p style="color:var(--muted);font-size:.9rem" data-ml='നിങ്ങളുടെ സാന്നിധ്യവും ദുആയും ഞങ്ങളുടെ ദിവസം പൂർണ്ണമാക്കും.'>Your presence and duas will make our day complete.</p>
+</div>
+<footer data-ml='ഷിംന &amp; ബാസിൽ · 2027 ജനുവരി 14'>Shimna &amp; Basil · 14 January 2027</footer>
 
-                <div class="person-box">
-                    <h3 class="script-font">Basil Mohamed</h3>
-                    <p>S/o Mr. Mohamed Bayar &amp; Mrs. Bismitha Bayar<br>
-                    <small>Basil Nivas, Panakuzhi, Kadakkal</small></p>
-                </div>
-            </div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var lang='en';
+  try{lang=localStorage.getItem('sb_lang')||((navigator.language||'').slice(0,2)==='ml'?'ml':'en')}catch(e){}
+  function setLang(l){
+    lang=l;document.documentElement.lang=l;
+    document.querySelectorAll('[data-ml]').forEach(function(el){
+      if(el.dataset.en===undefined)el.dataset.en=el.innerHTML;
+      el.innerHTML=l==='ml'?el.getAttribute('data-ml'):el.dataset.en;
+    });
+    document.querySelectorAll('[data-ph-ml]').forEach(function(el){
+      if(el.dataset.ph===undefined)el.dataset.ph=el.placeholder;
+      el.placeholder=l==='ml'?el.getAttribute('data-ph-ml'):el.dataset.ph;
+    });
+    $('langBtn').textContent=l==='ml'?'English':'മലയാളം';
+    try{localStorage.setItem('sb_lang',l)}catch(e){}
+  }
+  // background music: put a file named music.mp3 next to index.html
+  var music=new Audio('music.mp3');music.loop=true;music.preload='none';music.volume=.5;
+  var mb=$('musicBtn');
+  music.addEventListener('error',function(){mb.style.display='none'});
+  function setMusic(on){
+    if(on){var pr=music.play();if(pr&&pr.then)pr.then(function(){mb.classList.add('on')}).catch(function(){})}
+    else{music.pause();mb.classList.remove('on')}
+  }
+  mb.onclick=function(){setMusic(music.paused)};
+  $('openBtn').onclick=function(){$('cover').classList.add('open');document.body.style.overflow='';setMusic(true)};
+  document.body.style.overflow='hidden';
 
-            <div class="sharing-happiness">
-                Sharing Happiness:
-                <strong>Sajad • Safana • Sajana • Abdu</strong>
-            </div>
-        </div>
-    </section>
+  // theme
+  var root=document.documentElement;
+  try{var t=localStorage.getItem('sb_theme');if(t)root.setAttribute('data-theme',t)}catch(e){}
+  $('themeBtn').onclick=function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    var n=dark?'light':'dark';root.setAttribute('data-theme',n);
+    try{localStorage.setItem('sb_theme',n)}catch(e){}
+  };
 
-    <!-- 3. EVENT SCHEDULE & LOCATION -->
-    <section id="events">
-        <h2 class="section-title">When &amp; Where</h2>
-        <span class="section-subtitle">In sha Allah</span>
+  // countdown to 14 Jan 2027, 11:30 IST
+  var target=new Date('2027-01-14T11:30:00+05:30').getTime();
+  function pad(n){return String(n).padStart(2,'0')}
+  function tick(){
+    var diff=target-Date.now();
+    if(diff<=0){$('cd').style.display='none';$('cdDone').style.display='block';return}
+    $('d').textContent=pad(Math.floor(diff/864e5));
+    $('h').textContent=pad(Math.floor(diff/36e5%24));
+    $('m').textContent=pad(Math.floor(diff/6e4%60));
+    $('s').textContent=pad(Math.floor(diff/1e3%60));
+  }
+  tick();setInterval(tick,1000);
 
-        <div class="event-grid">
-            <div class="event-box">
-                <div class="event-icon"><i class="far fa-calendar-alt"></i></div>
-                <h3>The Date</h3>
-                <p><strong>Thursday, 14 January 2027</strong><br>Mark your calendar for our big day</p>
-            </div>
+  // save .ics and copy link
+  $('icsBtn').onclick=function(){
+    var ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:20270114T060000Z','DTEND:20270114T063000Z','SUMMARY:Shimna & Basil - Nikah','LOCATION:AMJ Auditorium\\, Kanjirathummodu','DESCRIPTION:Marriage of Shimna A with Basil Mohamed. In sha Allah.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='shimna-basil-nikah.ics';a.click();
+  };
+  $('copyBtn').onclick=function(){
+    var b=this;
+    (navigator.clipboard?navigator.clipboard.writeText(location.href):Promise.reject()).then(function(){b.textContent=lang==='ml'?'ലിങ്ക് പകർത്തി':'Link copied'}).catch(function(){b.textContent=lang==='ml'?'അഡ്രസ് ബാറിൽ നിന്ന് പകർത്തുക':'Copy from address bar'});
+  };
 
-            <div class="event-box">
-                <div class="event-icon"><i class="fas fa-ring"></i></div>
-                <h3>Nikah Ceremony</h3>
-                <p><strong>11:30 AM – 12:30 PM</strong><br>Followed by Wedding Feast</p>
-            </div>
+  // WhatsApp share
+  var msg='Assalamu alaikum! You are invited to the Nikah of Shimna A & Basil Mohamed on Thursday, 14 January 2027, 11:30 am at AMJ Auditorium, Kanjirathummodu. In sha Allah.\n'+location.href;
+  $('waShare').href='https://wa.me/?text='+encodeURIComponent(msg);
 
-            <div class="event-box">
-                <div class="event-icon"><i class="fas fa-map-marker-alt"></i></div>
-                <h3>The Venue</h3>
-                <p><strong>AMJ Auditorium</strong><br>Kanjiramthottam, Kerala</p>
-            </div>
-        </div>
-
-        <!-- Google Maps Embed -->
-        <div class="map-container">
-            <iframe 
-                class="map-frame"
-                src="https://maps.google.com/maps?q=AMJ%20Auditorium%20Kanjiramthottam&t=&z=14&ie=UTF8&iwloc=&output=embed" 
-                allowfullscreen="" 
-                loading="lazy">
-            </iframe>
-            <a href="https://www.google.com/maps/search/?api=1&query=AMJ+Auditorium+Kanjiramthottam" target="_blank" class="btn-map">
-                <i class="fas fa-directions"></i> Open in Google Maps
-            </a>
-        </div>
-    </section>
-
-    <!-- 4. OUR STORY & PHOTO GALLERY -->
-    <section id="gallery">
-        <h2 class="section-title">Our Journey</h2>
-        <span class="section-subtitle">Two Hearts, One Soul</span>
-        
-        <p class="story-text">
-            Every love story is beautiful, but ours is our favorite. As we step into this new chapter of life together, your prayers, blessings, and presence mean the world to us. Join us as we celebrate love, family, and togetherness.
-        </p>
-
-        <!-- Replace image URLs below with actual couple/engagement photos -->
-        <div class="gallery-grid">
-            <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="Wedding Moment 1">
-            </div>
-            <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="Wedding Moment 2">
-            </div>
-            <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80" alt="Wedding Moment 3">
-            </div>
-        </div>
-    </section>
-
-    <!-- 5. DIGITAL WISHES WALL (GUESTBOOK) -->
-    <section id="wishes">
-        <h2 class="section-title">Blessings &amp; Wishes</h2>
-        <span class="section-subtitle">Leave a note for the couple</span>
-
-        <div class="wishes-wrapper">
-            <form class="wish-form" id="wishForm">
-                <input type="text" id="guestName" placeholder="Your Name" required>
-                <textarea id="guestMessage" rows="3" placeholder="Write your wedding wishes for Shimna & Basil..." required></textarea>
-                <button type="submit"><i class="far fa-paper-plane"></i> Post Wish</button>
-            </form>
-
-            <div class="wishes-list" id="wishesList">
-                <div class="wish-card">
-                    <h4>Family &amp; Friends</h4>
-                    <p>Wishing Shimna and Basil a lifetime filled with love, joy, and endless blessings! BarakAllahu Lakuma.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <div class="script-font">Shimna &amp; Basil</div>
-        <p>14 January 2027 • AMJ Auditorium, Kanjiramthottam</p>
-        <p style="margin-top: 20px; font-size: 0.7rem; opacity: 0.6;">We look forward to celebrating with you!</p>
-    </footer>
-
-    <!-- JAVASCRIPT -->
-    <script>
-        // 1. Live Countdown Timer to 14 Jan 2027, 11:30 AM
-        const weddingDate = new Date("January 14, 2027 11:30:00").getTime();
-
-        const countdownInterval = setInterval(() => {
-            const now = new Date().getTime();
-            const distance = weddingDate - now;
-
-            if (distance < 0) {
-                clearInterval(countdownInterval);
-                document.getElementById("countdown").innerHTML = "<h3>Happily Married!</h3>";
-                return;
-            }
-
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            document.getElementById("days").innerText = String(days).padStart(2, '0');
-            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
-            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
-            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
-        }, 1000);
-
-        // 2. Background Music Toggle
-        const music = document.getElementById("bgMusic");
-        const musicBtn = document.getElementById("musicToggle");
-        let isPlaying = false;
-
-        musicBtn.addEventListener("click", () => {
-            if (isPlaying) {
-                music.pause();
-                musicBtn.classList.remove("music-playing");
-                musicBtn.innerHTML = '<i class="fas fa-music"></i>';
-            } else {
-                music.play();
-                musicBtn.classList.add("music-playing");
-                musicBtn.innerHTML = '<i class="fas fa-pause"></i>';
-            }
-            isPlaying = !isPlaying;
-        });
-
-        // 3. Wishes Wall (Saves locally in browser; can be connected to Firebase/Google Sheets later)
-        const wishForm = document.getElementById("wishForm");
-        const wishesList = document.getElementById("wishesList");
-
-        // Load saved wishes
-        const savedWishes = JSON.parse(localStorage.getItem("shimnaBasilWishes")) || [];
-        savedWishes.forEach(w => addWishToDOM(w.name, w.message));
-
-        wishForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const name = document.getElementById("guestName").value.trim();
-            const message = document.getElementById("guestMessage").value.trim();
-
-            if (name && message) {
-                addWishToDOM(name, message);
-                savedWishes.unshift({ name, message });
-                localStorage.setItem("shimnaBasilWishes", JSON.stringify(savedWishes));
-                wishForm.reset();
-            }
-        });
-
-        function addWishToDOM(name, message) {
-            const div = document.createElement("div");
-            div.className = "wish-card";
-            div.innerHTML = `<h4>${escapeHTML(name)}</h4><p>${escapeHTML(message)}</p>`;
-            wishesList.prepend(div);
-        }
-
-        function escapeHTML(str) {
-            return str.replace(/[&<>'"]/g, tag => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
-            }[tag]));
-        }
-    </script>
+  // wishes (stored in this browser only)
+  // SHARED WISHES: fill these two from your Firebase project (see setup steps). Leave empty to keep wishes in each visitor's own browser.
+  var FB={project:'shimna-4fe4d',key:'AIzaSyBcNyBbGh2se4kCsDwmCv9omXk_KBnSHko'};
+  var shared=!!(FB.project&&FB.key);
+  var base='https://firestore.googleapis.com/v1/projects/'+FB.project+'/databases/(default)/documents';
+  var hdr={'Content-Type':'application/json'};
+  var feed=$('feed'),saved=[];
+  try{saved=JSON.parse(localStorage.getItem('sb_wishes')||'[]')}catch(e){}
+  function add(n,m){
+    var d=document.createElement('div');d.className='wish';
+    var s=document.createElement('strong');s.textContent=n;
+    var p=document.createElement('p');p.textContent=m;
+    d.appendChild(s);d.appendChild(p);feed.prepend(d);
+  }
+  function loadWishes(){
+    if(!shared){saved.slice().reverse().forEach(function(w){add(w.n,w.m)});return}
+    fetch(base+':runQuery?key='+FB.key,{method:'POST',headers:hdr,body:JSON.stringify({structuredQuery:{from:[{collectionId:'wishes'}],orderBy:[{field:{fieldPath:'t'},direction:'ASCENDING'}],limit:200}})})
+    .then(function(r){return r.json()}).then(function(rows){rows.forEach(function(r){if(r.document){var f=r.document.fields;add(f.n.stringValue,f.m.stringValue)}})}).catch(function(){});
+  }
+  loadWishes();
+  $('wf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=$('wn').value.trim(),m=$('wm').value.trim();
+    if(!n||!m)return;
+    add(n,m);
+    if(shared){
+      fetch(base+'/wishes?key='+FB.key,{method:'POST',headers:hdr,body:JSON.stringify({fields:{n:{stringValue:n},m:{stringValue:m},t:{timestampValue:new Date().toISOString()}}})}).catch(function(){});
+    }else{
+      saved.unshift({n:n,m:m});
+      try{localStorage.setItem('sb_wishes',JSON.stringify(saved))}catch(err){}
+    }
+    e.target.reset();
+  });
+  $('langBtn').onclick=function(){setLang(lang==='ml'?'en':'ml')};
+  setLang(lang);
+})();
+</script>
 </body>
 </html>
