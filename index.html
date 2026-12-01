@@ -4,12 +4,276 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#11100f">
-  <meta name="description" content="A beautiful premium wedding invitation">
-  <title>Wedding Invitation</title>
+  <meta name="description" content="Wedding Invitation of Shimna A & Basil Mohamed - Thursday, 14 January 2027 at AMJ Auditorium, Kanjiramthottam">
+  
+  <!-- WhatsApp & Social Media Preview -->
+  <meta property="og:title" content="Shimna & Basil — Wedding Invitation">
+  <meta property="og:description" content="Together with their families, we warmly invite you to the Nikah ceremony on Thursday, 14 January 2027 at AMJ Auditorium.">
+  <meta property="og:type" content="website">
+
+  <title>Shimna &amp; Basil — Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Existing stylesheet link (kept intact if you have local assets) -->
   <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Built-in Premium Dark & Gold Styles (Ensures 100% standalone GitHub Pages compatibility) -->
+  <style>
+    :root {
+      --bg-dark: #11100f;
+      --bg-card: #191715;
+      --bg-elevated: #221f1c;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-dim: rgba(212, 175, 55, 0.25);
+      --text-main: #f5f2eb;
+      --text-muted: #b5afa6;
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-script: 'Great Vibes', cursive;
+      --font-sans: 'Montserrat', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Loader */
+    .loader {
+      position: fixed; inset: 0; background: var(--bg-dark); z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    .loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-ring {
+      width: 44px; height: 44px; border: 2px solid var(--gold-dim);
+      border-top-color: var(--gold); border-radius: 50%; animation: spin 1s linear infinite;
+    }
+    .loader span { font-size: 0.8rem; letter-spacing: 2px; color: var(--gold-light); text-transform: uppercase; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Opening Cover Card */
+    .opening {
+      position: fixed; inset: 0; background: radial-gradient(circle at center, #1e1b18 0%, #0c0b0a 100%);
+      z-index: 5000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 20px; transition: opacity 0.9s ease, transform 0.9s ease, visibility 0.9s ease;
+    }
+    .opening.opened { opacity: 0; transform: scale(1.06); visibility: hidden; pointer-events: none; }
+    .cover-card {
+      position: relative; max-width: 440px; width: 100%; background: var(--bg-card);
+      border: 1px solid var(--gold-dim); border-radius: 16px; padding: 48px 28px;
+      text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.75); overflow: hidden;
+    }
+    .cover-card::before {
+      content: ""; position: absolute; inset: 10px; border: 1px solid var(--gold-dim);
+      border-radius: 10px; pointer-events: none;
+    }
+    .cover-inner { position: relative; z-index: 2; }
+    .ornament { color: var(--gold); font-size: 1.6rem; margin-bottom: 10px; }
+    .bismillah-cover { font-size: 1.15rem; color: var(--gold-light); margin-bottom: 12px; }
+    .eyebrow { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); }
+    .cover-card h1 {
+      font-family: var(--font-serif); font-size: 2.3rem; font-weight: 500; line-height: 1.15;
+      margin: 12px 0 18px; color: var(--text-main);
+    }
+    .cover-card h1 span { font-family: var(--font-script); font-size: 3rem; color: var(--gold); display: block; }
+    .names-cover {
+      font-family: var(--font-serif); font-size: 2rem; font-weight: 600; color: var(--gold-light);
+      display: flex; align-items: center; justify-content: center; gap: 12px; margin: 10px 0;
+    }
+    .names-cover i { font-family: var(--font-script); color: var(--gold); font-size: 1.8rem; }
+    .cover-date { font-size: 0.85rem; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 28px; }
+    .open-btn {
+      background: linear-gradient(135deg, #c59b27, #e5c358); color: #11100f; border: none;
+      padding: 13px 28px; border-radius: 30px; font-family: var(--font-sans); font-weight: 600;
+      font-size: 0.82rem; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+      transition: transform 0.3s ease;
+    }
+    .open-btn:hover { transform: translateY(-2px); }
+    .tap-hint { margin-top: 18px; font-size: 0.78rem; color: var(--text-muted); letter-spacing: 1px; }
+
+    /* Navigation */
+    .invitation { opacity: 0; transition: opacity 1s ease; }
+    .invitation.visible { opacity: 1; }
+    .nav {
+      position: sticky; top: 0; z-index: 100; background: rgba(17, 16, 15, 0.88);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--gold-dim);
+      padding: 14px 24px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700; color: var(--text-main); text-decoration: none; letter-spacing: 2px; }
+    .brand span { color: var(--gold); font-family: var(--font-script); margin: 0 3px; }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1.5px; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--gold); }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--gold-dim);
+      background: var(--bg-card); color: var(--gold); cursor: pointer; font-size: 1rem;
+    }
+    .icon-btn.playing { background: var(--gold); color: #11100f; }
+
+    /* Hero */
+    .hero {
+      min-height: 92vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 60px 20px; position: relative;
+      background: radial-gradient(circle at top, #24201b 0%, #11100f 75%);
+    }
+    .hero-content { max-width: 720px; z-index: 2; }
+    .bismillah-hero { font-size: 1.35rem; color: var(--gold-light); margin-bottom: 14px; }
+    .script { font-family: var(--font-script); font-size: 2.3rem; color: var(--gold); margin-bottom: 6px; }
+    .hero h2 { font-family: var(--font-serif); font-size: 4rem; font-weight: 500; line-height: 1.1; margin: 10px 0; }
+    .hero h2 b { font-family: var(--font-script); color: var(--gold); font-weight: 400; font-size: 3.2rem; }
+    .hero-date { font-size: 0.95rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-light); margin-top: 14px; }
+    .divider { margin: 20px 0; color: var(--gold); display: flex; align-items: center; justify-content: center; gap: 15px; }
+    .divider::before, .divider::after { content: ""; height: 1px; width: 60px; background: var(--gold-dim); }
+    .hero-location { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 28px; }
+    .gold-btn {
+      display: inline-block; padding: 13px 30px; border: 1px solid var(--gold); color: var(--gold-light);
+      text-decoration: none; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+      border-radius: 30px; background: transparent; cursor: pointer; transition: all 0.3s ease;
+    }
+    .gold-btn:hover { background: var(--gold); color: #11100f; font-weight: 600; }
+    .scroll { position: absolute; bottom: 22px; font-size: 0.7rem; letter-spacing: 3px; color: var(--text-muted); }
+
+    /* Sections */
+    .section { padding: 80px 20px; max-width: 960px; margin: 0 auto; text-align: center; }
+    .section-tag { font-size: 0.75rem; letter-spacing: 3.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .section h3 { font-family: var(--font-serif); font-size: 2.6rem; font-weight: 500; line-height: 1.2; margin-bottom: 20px; }
+    .section h3 em { color: var(--gold-light); font-style: italic; }
+    .lead { max-width: 650px; margin: 0 auto 35px; color: var(--text-muted); font-size: 0.95rem; }
+
+    /* Family & Couple Card */
+    .family-box {
+      background: var(--bg-card); border: 1px solid var(--gold-dim); border-radius: 16px;
+      padding: 36px 24px; margin: 30px auto; max-width: 720px;
+    }
+    .parents-title { font-family: var(--font-serif); font-size: 1.55rem; color: var(--gold-light); font-weight: 600; }
+    .parents-addr { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; }
+    .couple-photos { display: flex; align-items: center; justify-content: center; gap: 24px; margin: 35px 0 25px; flex-wrap: wrap; }
+    .photo-frame {
+      width: 170px; height: 210px; border-radius: 100px 100px 12px 12px; overflow: hidden;
+      border: 1px solid var(--gold); padding: 6px; background: var(--bg-elevated);
+    }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 94px 94px 8px 8px; }
+    .ampersand { font-family: var(--font-script); font-size: 3rem; color: var(--gold); }
+    .couple-names {
+      font-family: var(--font-serif); font-size: 2rem; color: var(--text-main);
+      display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
+    }
+    .couple-names i { font-family: var(--font-script); color: var(--gold); }
+    .groom-parents { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--gold-dim); font-size: 0.88rem; color: var(--text-muted); }
+    .groom-parents strong { color: var(--gold-light); font-family: var(--font-serif); font-size: 1.2rem; display: block; }
+    .sharing-box { margin-top: 20px; font-size: 0.82rem; color: var(--text-muted); letter-spacing: 1px; }
+    .sharing-box span { display: block; color: var(--gold); font-size: 0.95rem; margin-top: 4px; font-weight: 500; }
+
+    /* Quote */
+    .quote-section { background: var(--bg-card); border-top: 1px solid var(--gold-dim); border-bottom: 1px solid var(--gold-dim); padding: 60px 20px; text-align: center; }
+    .quote-mark { font-family: var(--font-serif); font-size: 4rem; color: var(--gold); line-height: 0.6; }
+    .quote-inner p { font-family: var(--font-serif); font-size: 1.65rem; font-style: italic; max-width: 600px; margin: 15px auto; color: var(--gold-light); }
+    .quote-inner small { color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; font-size: 0.75rem; }
+
+    /* Countdown & Events */
+    .countdown { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 30px 0; }
+    .countdown div {
+      background: var(--bg-card); border: 1px solid var(--gold-dim); border-radius: 12px;
+      padding: 16px 18px; min-width: 78px;
+    }
+    .countdown strong { display: block; font-family: var(--font-serif); font-size: 2rem; color: var(--gold); line-height: 1; }
+    .countdown span { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); }
+    .countdown i { font-style: normal; color: var(--gold); font-size: 1.4rem; }
+
+    .event-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; margin-top: 40px; }
+    .event-card {
+      background: var(--bg-card); border: 1px solid var(--gold-dim); border-radius: 16px;
+      padding: 34px 24px; transition: transform 0.3s ease;
+    }
+    .event-card.featured { border-color: var(--gold); background: linear-gradient(180deg, #211d18 0%, #171513 100%); }
+    .event-card:hover { transform: translateY(-5px); }
+    .event-icon { font-size: 1.6rem; color: var(--gold); margin-bottom: 12px; }
+    .event-time { font-size: 0.8rem; letter-spacing: 2px; color: var(--gold-light); text-transform: uppercase; margin-bottom: 6px; }
+    .event-card h4 { font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 10px; }
+    .event-card p { font-size: 0.88rem; color: var(--text-muted); }
+
+    .venue {
+      margin-top: 40px; background: var(--bg-card); border: 1px solid var(--gold-dim);
+      border-radius: 16px; padding: 32px 24px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 20px; text-align: left;
+    }
+    .venue h4 { font-family: var(--font-serif); font-size: 1.8rem; color: var(--gold-light); margin: 4px 0; }
+    .venue p { font-size: 0.9rem; color: var(--text-muted); }
+
+    /* Timeline */
+    .timeline-list { max-width: 600px; margin: 35px auto 0; text-align: left; border-left: 1px solid var(--gold-dim); padding-left: 24px; }
+    .timeline-item { position: relative; margin-bottom: 28px; }
+    .timeline-item::before {
+      content: "◆"; position: absolute; left: -31px; top: 2px; color: var(--gold);
+      background: var(--bg-dark); font-size: 0.8rem;
+    }
+    .timeline-item time { font-size: 0.78rem; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; }
+    .timeline-item b { display: block; font-family: var(--font-serif); font-size: 1.35rem; margin: 2px 0; }
+    .timeline-item p { font-size: 0.86rem; color: var(--text-muted); }
+
+    /* Gallery */
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 30px; }
+    .gallery-item {
+      border: 1px solid var(--gold-dim); border-radius: 12px; overflow: hidden;
+      background: var(--bg-card); cursor: pointer; aspect-ratio: 4/5; padding: 0;
+    }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; display: block; }
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    /* Digital Wishes Wall (Replaces RSVP) */
+    .wishes-card {
+      background: var(--bg-card); border: 1px solid var(--gold-dim); border-radius: 18px;
+      padding: 40px 26px; max-width: 650px; margin: 0 auto;
+    }
+    .wishes-card form { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; }
+    .wishes-card input, .wishes-card textarea {
+      width: 100%; padding: 14px 16px; background: var(--bg-dark); border: 1px solid var(--gold-dim);
+      border-radius: 10px; color: var(--text-main); font-family: var(--font-sans); font-size: 0.9rem;
+    }
+    .wishes-card input:focus, .wishes-card textarea:focus { outline: none; border-color: var(--gold); }
+    .wishes-feed { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; text-align: left; max-height: 300px; overflow-y: auto; }
+    .wish-item { background: var(--bg-elevated); padding: 14px 18px; border-radius: 10px; border-left: 3px solid var(--gold); }
+    .wish-item strong { color: var(--gold-light); font-size: 0.9rem; display: block; margin-bottom: 3px; }
+    .wish-item p { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* Closing & Footer */
+    .closing { padding: 70px 20px; text-align: center; background: radial-gradient(circle at bottom, #211d18 0%, #11100f 75%); }
+    .closing h3 { font-family: var(--font-serif); font-size: 2.8rem; margin: 8px 0; }
+    .closing h3 b { font-family: var(--font-script); color: var(--gold); font-weight: 400; }
+    footer {
+      padding: 24px 20px; border-top: 1px solid var(--gold-dim); display: flex;
+      justify-content: center; align-items: center; gap: 16px; font-size: 0.8rem; color: var(--text-muted);
+    }
+    footer b { color: var(--gold); font-family: var(--font-serif); letter-spacing: 2px; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 6000;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 90%; max-height: 85vh; border-radius: 10px; border: 1px solid var(--gold); }
+    #closeLightbox {
+      position: absolute; top: 20px; right: 28px; background: none; border: none;
+      color: var(--gold); font-size: 2.5rem; cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .hero h2 { font-size: 2.9rem; }
+      .nav-links { display: none; }
+      .countdown div { min-width: 64px; padding: 12px 10px; }
+      .countdown strong { font-size: 1.6rem; }
+      .venue { flex-direction: column; text-align: center; }
+    }
+  </style>
 </head>
 <body>
   <div id="loader" class="loader"><div class="loader-ring"></div><span>Preparing your invitation…</span></div>
@@ -19,11 +283,12 @@
     <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
     <div class="cover-card" id="coverCard">
       <div class="cover-inner">
+        <div class="bismillah-cover">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
         <div class="ornament">❦</div>
         <p class="eyebrow">Together with their families</p>
         <h1>Wedding<br><span>Invitation</span></h1>
-        <div class="names-cover"><span data-bride>Amelia</span><i>&</i><span data-groom>William</span></div>
-        <div class="cover-date" data-date-label>Saturday · 12 December 2026</div>
+        <div class="names-cover"><span data-bride>Shimna</span><i>&amp;</i><span data-groom>Basil</span></div>
+        <div class="cover-date" data-date-label>Thursday · 14 January 2027</div>
         <button class="open-btn" id="openInvitation" type="button">
           <span class="ribbon-knot">◆</span>
           <span>Click to Open</span>
@@ -38,43 +303,79 @@
   <!-- Main invitation -->
   <main id="invitation" class="invitation" aria-hidden="true">
     <nav class="nav">
-      <a href="#home" class="brand">A<span>&</span>W</a>
+      <a href="#home" class="brand">S<span>&amp;</span>B</a>
       <div class="nav-links">
-        <a href="#story">Our Story</a><a href="#event">The Day</a><a href="#gallery">Gallery</a><a href="#rsvp">RSVP</a>
+        <a href="#story">Invitation</a>
+        <a href="#event">The Day</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#wishes">Wishes</a>
       </div>
-      <button id="musicToggle" class="icon-btn" aria-label="Toggle music">♫</button>
+      <button id="musicToggle" class="icon-btn" aria-label="Toggle music" title="Play / Pause Music">♫</button>
     </nav>
 
     <header id="home" class="hero">
       <div class="hero-overlay"></div>
       <div class="hero-content reveal">
-        <p class="script">We are getting married</p>
-        <h2><span data-bride>Amelia</span> <b>&</b> <span data-groom>William</span></h2>
-        <p class="hero-date" data-date-label>Saturday · 12 December 2026</p>
+        <div class="bismillah-hero">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+        <p class="script">Save the Date</p>
+        <h2><span data-bride>Shimna</span> <b>&amp;</b> <span data-groom>Basil</span></h2>
+        <p class="hero-date" data-date-label>Thursday · 14 January 2027</p>
         <div class="divider"><span>✦</span></div>
-        <p class="hero-location" data-venue>The Grand Garden Auditorium</p>
-        <a href="#event" class="gold-btn">Explore Invitation</a>
+        <p class="hero-location" data-venue>AMJ Auditorium, Kanjiramthottam</p>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <a href="#event" class="gold-btn">Explore Invitation</a>
+          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Shimna+%26+Basil+Wedding+Nikah&dates=20270114T060000Z/20270114T070000Z&details=Cordially+inviting+you+to+the+marriage+ceremony+of+Shimna+A+and+Basil+Mohamed.&location=AMJ+Auditorium,+Kanjiramthottam" target="_blank" rel="noopener" class="gold-btn">Add to Calendar ↗</a>
+        </div>
       </div>
       <div class="scroll">SCROLL <span>↓</span></div>
     </header>
 
     <section class="intro section reveal" id="story">
-      <div class="section-tag">Our beginning</div>
-      <h3>A love story written<br>in <em>every little moment.</em></h3>
-      <p class="lead">Two hearts, two families, one beautiful journey. With grateful hearts, we invite you to celebrate the beginning of our forever.</p>
-      <div class="couple-photos">
-        <div class="photo-frame"><img data-bride-photo src="assets/images/bride-placeholder.svg" alt="Bride portrait"></div>
-        <div class="ampersand">&</div>
-        <div class="photo-frame photo-offset"><img data-groom-photo src="assets/images/groom-placeholder.svg" alt="Groom portrait"></div>
+      <div class="section-tag">With the blessings of Almighty Allah</div>
+      <h3>Cordially inviting you<br>to <em>our special day.</em></h3>
+      
+      <div class="family-box">
+        <div class="parents-title">Mr. Ansari &amp; Mrs. Abida Beevi</div>
+        <div class="parents-addr">Sujana Nivas, Block No. 176, Sreenadakku, Madathara P.O</div>
+        
+        <p class="lead" style="margin-top: 20px; margin-bottom: 10px;">
+          Cordially invite your esteemed presence with family on the auspicious occasion of the marriage of our beloved daughter
+        </p>
+
+        <div class="couple-photos">
+          <div class="photo-frame">
+            <img data-bride-photo src="https://images.unsplash.com/photo-1595407753234-0882f1e77954?auto=format&fit=crop&w=500&q=80" alt="Shimna">
+          </div>
+          <div class="ampersand">&amp;</div>
+          <div class="photo-frame photo-offset">
+            <img data-groom-photo src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" alt="Basil">
+          </div>
+        </div>
+
+        <div class="couple-names">
+          <span data-bride>Shimna A</span>
+          <i>with</i>
+          <span data-groom>Basil Mohamed</span>
+        </div>
+
+        <div class="groom-parents">
+          Son of
+          <strong>Mr. Mohamed Bayar &amp; Mrs. Bismitha Bayar</strong>
+          Basil Nivas, Panakuzhi, Kadakkal
+        </div>
+
+        <div class="sharing-box">
+          Sharing Happiness
+          <span>Sajad • Safana • Sajana • Abdu</span>
+        </div>
       </div>
-      <div class="couple-names"><span data-bride>Amelia Rose</span><i>&</i><span data-groom>William James</span></div>
     </section>
 
     <section class="quote-section">
       <div class="quote-inner reveal">
         <div class="quote-mark">“</div>
-        <p>Whatever our souls are made of,<br>his and hers are the same.</p>
-        <small>— Emily Brontë</small>
+        <p>And We created you in pairs — two souls united in faith, love, and mercy.</p>
+        <small>— In sha Allah</small>
       </div>
     </section>
 
@@ -90,71 +391,196 @@
 
       <div class="event-grid reveal">
         <article class="event-card">
-          <div class="event-icon">◌</div><p class="event-time">04:30 PM</p><h4>The Ceremony</h4>
-          <p>Join us as we say “I do” surrounded by the people we love.</p>
+          <div class="event-icon">◌</div>
+          <p class="event-time">Thursday · 14 Jan 2027</p>
+          <h4>The Date</h4>
+          <p>Mark your calendar to bless the couple on this auspicious day.</p>
         </article>
         <article class="event-card featured">
-          <div class="event-icon">♢</div><p class="event-time">06:30 PM</p><h4>Reception</h4>
-          <p>Good food, music, laughter and a celebration to remember.</p>
+          <div class="event-icon">♢</div>
+          <p class="event-time">11:30 AM – 12:30 PM</p>
+          <h4>Nikah Ceremony</h4>
+          <p>In sha Allah, join us for the sacred Nikah followed by the wedding feast.</p>
         </article>
         <article class="event-card">
-          <div class="event-icon">✦</div><p class="event-time">08:00 PM</p><h4>Dinner</h4>
-          <p>An evening of delicious food and wonderful company.</p>
+          <div class="event-icon">✦</div>
+          <p class="event-time">Kanjiramthottam</p>
+          <h4>AMJ Auditorium</h4>
+          <p>We look forward to welcoming you and your family with warm hospitality.</p>
         </article>
       </div>
 
       <div class="venue reveal">
-        <div><p class="section-tag">Venue</p><h4 data-venue>The Grand Garden Auditorium</h4><p data-address>123 Celebration Avenue, Your City, Your Country</p></div>
-        <a class="gold-btn" data-map target="_blank" rel="noopener">Open Google Maps ↗</a>
+        <div>
+          <p class="section-tag">Venue Location</p>
+          <h4 data-venue>AMJ Auditorium</h4>
+          <p data-address>Kanjiramthottam, Kerala</p>
+        </div>
+        <a class="gold-btn" data-map href="https://www.google.com/maps/search/?api=1&query=AMJ+Auditorium+Kanjiramthottam" target="_blank" rel="noopener">Open Google Maps ↗</a>
       </div>
     </section>
 
     <section class="timeline section">
-      <div class="section-tag reveal">Wedding details</div><h3 class="reveal">A day full of <em>beautiful moments</em></h3>
+      <div class="section-tag reveal">Wedding Schedule</div>
+      <h3 class="reveal">A day full of <em>beautiful moments</em></h3>
       <div class="timeline-list">
-        <div class="timeline-item reveal"><time>03:30 PM</time><div><b>Guest Arrival</b><p>Welcome drinks & seating</p></div></div>
-        <div class="timeline-item reveal"><time>04:30 PM</time><div><b>Wedding Ceremony</b><p>The moment we say “forever”</p></div></div>
-        <div class="timeline-item reveal"><time>06:30 PM</time><div><b>Reception</b><p>Celebrate, laugh & make memories</p></div></div>
-        <div class="timeline-item reveal"><time>08:00 PM</time><div><b>Dinner & Dancing</b><p>Let the celebration begin</p></div></div>
+        <div class="timeline-item reveal">
+          <time>11:00 AM</time>
+          <div><b>Guest Arrival</b><p>Warm welcome &amp; seating at AMJ Auditorium</p></div>
+        </div>
+        <div class="timeline-item reveal">
+          <time>11:30 AM – 12:30 PM</time>
+          <div><b>Nikah Ceremony</b><p>The blessed union of Shimna &amp; Basil (In sha Allah)</p></div>
+        </div>
+        <div class="timeline-item reveal">
+          <time>12:30 PM Onwards</time>
+          <div><b>Wedding Feast &amp; Greetings</b><p>Celebrate, share joy &amp; bless the newlyweds</p></div>
+        </div>
       </div>
     </section>
 
     <section id="gallery" class="gallery section">
-      <div class="section-tag reveal">Captured moments</div><h3 class="reveal">Our <em>memories</em></h3>
+      <div class="section-tag reveal">Captured moments</div>
+      <h3 class="reveal">Our <em>memories</em></h3>
       <div class="gallery-grid reveal">
-        <button class="gallery-item tall" data-image="assets/images/gallery-1.svg"><img src="assets/images/gallery-1.svg" alt="Wedding memory"></button>
-        <button class="gallery-item" data-image="assets/images/gallery-2.svg"><img src="assets/images/gallery-2.svg" alt="Wedding memory"></button>
-        <button class="gallery-item" data-image="assets/images/gallery-3.svg"><img src="assets/images/gallery-3.svg" alt="Wedding memory"></button>
-        <button class="gallery-item wide" data-image="assets/images/gallery-4.svg"><img src="assets/images/gallery-4.svg" alt="Wedding memory"></button>
+        <button class="gallery-item tall" data-image="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="Wedding memory 1">
+        </button>
+        <button class="gallery-item" data-image="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80">
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="Wedding memory 2">
+        </button>
+        <button class="gallery-item" data-image="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80">
+          <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80" alt="Wedding memory 3">
+        </button>
       </div>
     </section>
 
-    <section id="rsvp" class="rsvp section">
-      <div class="rsvp-card reveal">
-        <div class="section-tag">Kindly reply</div>
-        <h3>Will you <em>join us?</em></h3>
-        <p>Please let us know if you'll be celebrating with us.</p>
-        <form id="rsvpForm">
-          <input name="name" required placeholder="Your name" autocomplete="name">
-          <select name="attendance" required><option value="">Will you attend?</option><option>Joyfully attending</option><option>Sorry, can't attend</option></select>
-          <input name="guests" type="number" min="1" max="10" value="1" placeholder="Number of guests">
-          <textarea name="message" rows="3" placeholder="A little message (optional)"></textarea>
-          <button class="gold-btn" type="submit">Send RSVP</button>
+    <!-- Digital Wishes Wall (Replacing RSVP as requested) -->
+    <section id="wishes" class="section">
+      <div class="wishes-card reveal">
+        <div class="section-tag">Digital Guestbook</div>
+        <h3>Blessings &amp; <em>Wishes</em></h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Leave a heartfelt prayer or message for Shimna &amp; Basil.</p>
+        <form id="wishForm">
+          <input id="wishName" required placeholder="Your Name" autocomplete="name">
+          <textarea id="wishMessage" rows="3" required placeholder="Write your wishes for the couple..."></textarea>
+          <button class="gold-btn" type="submit">Post Your Wish</button>
         </form>
-        <div id="rsvpMessage" class="form-message" role="status"></div>
+        <div class="wishes-feed" id="wishesFeed">
+          <div class="wish-item">
+            <strong>Family &amp; Well-Wishers</strong>
+            <p>BarakAllahu Lakuma! Wishing Shimna and Basil a lifetime of happiness, peace, and love.</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="closing">
-      <div class="closing-content reveal"><div class="ornament">❦</div><p class="script">With love,</p><h3><span data-bride>Amelia</span> <b>&</b> <span data-groom>William</span></h3><p>We can't wait to celebrate with you.</p></div>
+      <div class="closing-content reveal">
+        <div class="ornament">❦</div>
+        <p class="script">With warm regards,</p>
+        <h3><span data-bride>Shimna</span> <b>&amp;</b> <span data-groom>Basil</span></h3>
+        <p style="color: var(--text-muted);">We can't wait to celebrate this blessed day with you.</p>
+      </div>
     </section>
 
-    <footer><span>Made with love</span><b> A & W </b><span data-year>2026</span></footer>
+    <footer><span>Made with love</span><b> S &amp; B </b><span data-year>2027</span></footer>
   </main>
 
-  <div id="lightbox" class="lightbox" aria-hidden="true"><button id="closeLightbox">×</button><img id="lightboxImg" alt=""></div>
-  <audio id="weddingMusic" loop preload="none"></audio>
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/script.js"></script>
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button id="closeLightbox">×</button>
+    <img id="lightboxImg" alt="Gallery Preview">
+  </div>
+
+  <!-- Soft Ambient Instrumental Audio -->
+  <audio id="weddingMusic" loop preload="none">
+    <source src="https://cdn.pixabay.com/download/audio/2022/02/07/audio_1822015850.mp3?filename=romantic-piano-110265.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Loader & Cover Open Animation
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 500);
+    });
+
+    const openBtn = document.getElementById('openInvitation');
+    const opening = document.getElementById('opening');
+    const invitation = document.getElementById('invitation');
+    const music = document.getElementById('weddingMusic');
+    const musicToggle = document.getElementById('musicToggle');
+
+    openBtn.addEventListener('click', () => {
+      opening.classList.add('opened');
+      invitation.classList.add('visible');
+      invitation.setAttribute('aria-hidden', 'false');
+      // Auto-start gentle music on user click
+      music.play().then(() => {
+        musicToggle.classList.add('playing');
+      }).catch(() => {});
+    });
+
+    // Music Toggle
+    musicToggle.addEventListener('click', () => {
+      if (music.paused) {
+        music.play();
+        musicToggle.classList.add('playing');
+      } else {
+        music.pause();
+        musicToggle.classList.remove('playing');
+      }
+    });
+
+    // Countdown to Thursday, 14 January 2027, 11:30 AM
+    const targetDate = new Date('January 14, 2027 11:30:00').getTime();
+    setInterval(() => {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+      if (diff <= 0) return;
+
+      document.getElementById('days').innerText = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+      document.getElementById('hours').innerText = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+      document.getElementById('minutes').innerText = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, '0');
+      document.getElementById('seconds').innerText = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }, 1000);
+
+    // Gallery Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('.gallery-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lightboxImg.src = btn.getAttribute('data-image');
+        lightbox.classList.add('active');
+      });
+    });
+    document.getElementById('closeLightbox').addEventListener('click', () => {
+      lightbox.classList.remove('active');
+    });
+
+    // Wishes Wall
+    const wishForm = document.getElementById('wishForm');
+    const wishesFeed = document.getElementById('wishesFeed');
+    const saved = JSON.parse(localStorage.getItem('shimna_basil_wishes') || '[]');
+    saved.forEach(item => renderWish(item.name, item.msg));
+
+    wishForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('wishName').value.trim();
+      const msg = document.getElementById('wishMessage').value.trim();
+      if (!name || !msg) return;
+      renderWish(name, msg);
+      saved.unshift({ name, msg });
+      localStorage.setItem('shimna_basil_wishes', JSON.stringify(saved));
+      wishForm.reset();
+    });
+
+    function renderWish(name, msg) {
+      const div = document.createElement('div');
+      div.className = 'wish-item';
+      div.innerHTML = `<strong>${name.replace(/</g, "&lt;")}</strong><p>${msg.replace(/</g, "&lt;")}</p>`;
+      wishesFeed.prepend(div);
+    }
+  </script>
 </body>
 </html>
