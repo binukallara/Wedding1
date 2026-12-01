@@ -235,6 +235,7 @@ footer{text-align:center;padding:22px 20px 34px;color:var(--muted);font-size:.78
       <textarea id="wm" rows="3" required placeholder="Write your wishes…" data-ph-ml='ആശംസകൾ എഴുതുക…' maxlength="400"></textarea>
       <button class="btn" type="submit" style="justify-content:center" data-ml='ആശംസ പോസ്റ്റ് ചെയ്യുക'>Post wish</button>
     </form>
+    <div id="wErr" style="color:#c0392b;font-size:.8rem;margin-top:12px;word-break:break-word"></div>
     <div id="feed"><div class="wish"><strong>Family &amp; well-wishers</strong><p>BarakAllahu lakuma wa baraka alaikuma wa jama’a bainakuma fi khair.</p></div></div>
   </div>
   <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px">
@@ -320,7 +321,7 @@ footer{text-align:center;padding:22px 20px 34px;color:var(--muted);font-size:.78
 
   // wishes (stored in this browser only)
   // SHARED WISHES: fill these two from your Firebase project (see setup steps). Leave empty to keep wishes in each visitor's own browser.
-  var FB={project:'',key:''};
+  var FB={project:'shimna-4fe4d',key:'AIzaSyBcNyBbGh2se4kCsDwmCv9omXk_KBnSHko'};
   var shared=!!(FB.project&&FB.key);
   var base='https://firestore.googleapis.com/v1/projects/'+FB.project+'/databases/(default)/documents';
   var hdr={'Content-Type':'application/json'};
@@ -332,10 +333,11 @@ footer{text-align:center;padding:22px 20px 34px;color:var(--muted);font-size:.78
     var p=document.createElement('p');p.textContent=m;
     d.appendChild(s);d.appendChild(p);feed.prepend(d);
   }
+  function showErr(m){$('wErr').textContent='Wish could not be saved/loaded: '+m}
   function loadWishes(){
     if(!shared){saved.slice().reverse().forEach(function(w){add(w.n,w.m)});return}
     fetch(base+':runQuery?key='+FB.key,{method:'POST',headers:hdr,body:JSON.stringify({structuredQuery:{from:[{collectionId:'wishes'}],orderBy:[{field:{fieldPath:'t'},direction:'ASCENDING'}],limit:200}})})
-    .then(function(r){return r.json()}).then(function(rows){rows.forEach(function(r){if(r.document){var f=r.document.fields;add(f.n.stringValue,f.m.stringValue)}})}).catch(function(){});
+    .then(function(r){return r.json()}).then(function(rows){if(!Array.isArray(rows))throw new Error(rows.error&&rows.error.message||'bad response');rows.forEach(function(r){if(r.document){var f=r.document.fields;add(f.n.stringValue,f.m.stringValue)}})}).catch(function(err){showErr(err.message||String(err))});
   }
   loadWishes();
   $('wf').addEventListener('submit',function(e){
@@ -344,7 +346,7 @@ footer{text-align:center;padding:22px 20px 34px;color:var(--muted);font-size:.78
     if(!n||!m)return;
     add(n,m);
     if(shared){
-      fetch(base+'/wishes?key='+FB.key,{method:'POST',headers:hdr,body:JSON.stringify({fields:{n:{stringValue:n},m:{stringValue:m},t:{timestampValue:new Date().toISOString()}}})}).catch(function(){});
+      fetch(base+'/wishes?key='+FB.key,{method:'POST',headers:hdr,body:JSON.stringify({fields:{n:{stringValue:n},m:{stringValue:m},t:{timestampValue:new Date().toISOString()}}})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||r.status)})}).catch(function(err){showErr(err.message||String(err))});
     }else{
       saved.unshift({n:n,m:m});
       try{localStorage.setItem('sb_wishes',JSON.stringify(saved))}catch(err){}
